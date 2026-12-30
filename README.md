@@ -36,6 +36,7 @@ Hands-on SOC analyst portfolio: **15+ alert investigations** (phishing, malware,
 - [Windows Endpoint Detection with Sysmon and Splunk](detections/splunk-01-windows-endpoint-detection/README.md) – process baselining and searches that detect encoded PowerShell and host recon bursts (simulated activity)
 - [SSH Brute-force Detection and Response](detections/ssh-bruteforce-fail2ban-wazuh.md) – Hydra attack from Kali, detected in Wazuh, banned by fail2ban (simulated activity)
 - [SSH Brute-force Detection with Splunk](detections/splunk-02-ssh-bruteforce-detection/README.md) – Universal Forwarder log ingestion, SPL hunting and a scheduled Splunk alert detecting a Hydra attack against SSH, correlated with fail2ban's ban (simulated activity)
+- [Web Attack Detection and SOC Dashboard with Splunk](detections/splunk-03-web-attack-detection/README.md) – Apache log ingestion, detection of web scanning and attack payloads (SQLi, XSS, path traversal, Shellshock), a scheduled alert and a SOC overview dashboard (simulated activity)
 - [VSFTPD 2.3.4 Backdoor Exploitation on Metasploitable2](investigations/vsftpd-234-backdoor-metasploitable/vsftpd-234-backdoor-metasploitable.md) – recon, exploitation and network evidence
 
 ## Lab Setup
