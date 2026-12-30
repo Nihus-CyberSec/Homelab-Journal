@@ -1,8 +1,8 @@
 # Homelab-Journal
 
-Hands-on SOC analyst portfolio: **15+ alert investigations** (phishing, malware, web attacks, threat intel) plus a home SOC lab with a Wazuh SIEM, Sysmon and fail2ban. Written as I prepare for an entry-level SOC analyst role.
+Hands-on SOC analyst portfolio: **15+ alert investigations** (phishing, malware, web attacks, threat intel) plus a home SOC lab with Splunk, Wazuh, Sysmon and fail2ban. **CompTIA Security+ (SY0-701) certified**, preparing for an entry-level SOC analyst role.
 
-**Tools:** Splunk · VirusTotal · Hybrid Analysis · urlscan.io · Wireshark · tcpdump · Wazuh · Sysmon · MITRE ATT&CK · LetsDefend
+**Tools:** Splunk (SPL) · Wazuh · Sysmon · fail2ban · Wireshark · tcpdump · Nmap · Hydra · Gobuster · Nikto · VirusTotal · Hybrid Analysis · urlscan.io · MITRE ATT&CK · LetsDefend
 
 ## Skills Demonstrated
 
@@ -10,7 +10,8 @@ Hands-on SOC analyst portfolio: **15+ alert investigations** (phishing, malware,
 - IOC enrichment (file hashes, URLs, IPs, domains) across multiple threat-intel sources
 - Proxy, endpoint and email log analysis, mapped to MITRE ATT&CK
 - Containment and response decisions, including cases where endpoint telemetry was missing
-- Detection engineering: Wazuh rules and fail2ban response for SSH brute force
+- SIEM work in Splunk: log ingestion with a Universal Forwarder, SPL searches, scheduled alerts and dashboards
+- Detecting SSH brute force, web attacks and suspicious PowerShell, with fail2ban response for SSH
 - Clear, evidence-based write-ups with screenshots, timelines, IOCs and recommendations
 
 ## SOC Alert Investigations
@@ -43,22 +44,24 @@ Hands-on SOC analyst portfolio: **15+ alert investigations** (phishing, malware,
 
 Full build notes: [Homelab Setup](setup-notes/homelab-setup.md)
 
-- **Host:** HP EliteBook 840 G3 (Windows), connected via Wi-Fi to an Airtel ODU router
+- **Host:** HP EliteBook 840 G3 (Windows, 16 GB RAM), connected via Wi-Fi to an Airtel ODU router
 - **Virtualization:** Oracle VirtualBox, bridged network
-- **VMs:**
-  - Kali Linux – attacker/tooling box
-  - Ubuntu Server – Wazuh-monitored endpoint
-  - Wazuh – SIEM manager, collecting and correlating logs
-  - Metasploitable – vulnerable target (network-monitored only)
-- **Windows host** also runs a Wazuh agent + Sysmon, feeding events into the SIEM
+
+| System | Role | Monitoring |
+|---|---|---|
+| Windows host | Endpoint and Splunk Enterprise server | Sysmon to Splunk and Wazuh |
+| Ubuntu Server VM | Target running SSH and Apache, protected by fail2ban | Splunk Universal Forwarder (auth and web logs), Wazuh agent |
+| Wazuh VM | Wazuh SIEM manager | Collects agent events |
+| Kali Linux VM | Attacker and tooling box | – |
+| Metasploitable VM | Vulnerable target | Network monitoring only |
 
 ## What I'm Documenting
 
-- SIEM deployment and configuration steps
-- Detection rules and alerts I build and tune in Wazuh
+- SIEM deployment and log ingestion (Splunk and Wazuh)
+- Searches, alerts and dashboards built in Splunk
 - Investigation walkthroughs (simulated incidents, log analysis)
-- Tools learned along the way (nmap, Wireshark, tcpdump, ntopng, etc.)
+- Tools learned along the way
 
 ## Goal
 
-Build a public, recruiter-visible record of practical SOC skills while working toward certifications and an entry-level analyst role.
+Build a public, recruiter-visible record of practical SOC skills and secure an entry-level SOC analyst role or internship.
